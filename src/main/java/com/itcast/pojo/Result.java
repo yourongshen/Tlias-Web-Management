@@ -26,9 +26,8 @@ public class Result {
     //当请求失败后调用此方法
     public static Result erro(String msg){
         Result result=new Result();
-        result.msg=msg;
         result.code=0;
-        result.msg="success";
+        result.msg=msg;
         return result;
     }
 }
