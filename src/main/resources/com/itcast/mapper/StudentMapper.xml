@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itcast.mapper.StudentMapper">
+    <delete id="deleteByIds">
+        delete from student where id in
+        <foreach collection="list" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+
+    <select id="count" resultType="java.lang.Long">
+        select count(*) from student s
+        <where>
+            <if test="name!=null and name!=''">
+                s.name like concat('%',#{name},'%')
+            </if>
+            <if test="clazzId!=null">
+                and s.clazz_id = #{clazzId}
+            </if>
+            <if test="degree!=null">
+                and s.degree = #{degree}
+            </if>
+        </where>
+    </select>
+
+    <select id="list" resultType="com.itcast.pojo.Student">
+        select
+            s.*, c.name clazzName
+        from
+            student s left join clazz c
+        on
+            s.clazz_id = c.id
+        <where>
+            <if test="name!=null and name!=''">
+                s.name like concat('%',#{name},'%')
+            </if>
+            <if test="clazzId!=null">
+                and s.clazz_id = #{clazzId}
+            </if>
+            <if test="degree!=null">
+                and s.degree = #{degree}
+            </if>
+        </where>
+        order by
+            s.update_time desc limit #{start}, #{pageSize}
+    </select>
+</mapper>

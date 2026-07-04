@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.itcast.mapper.ClazzMapper">
+    <select id="count" resultType="java.lang.Long">
+        select count(*) from clazz c
+        <where>
+            <if test="name!=null and name!=''">
+                c.name like concat('%',#{name},'%')
+            </if>
+            <if test="begin!=null and end!=null">
+                and c.end_date between #{begin} and #{end}
+            </if>
+        </where>
+    </select>
+
+    <select id="list" resultType="com.itcast.pojo.Clazz">
+        select
+            c.*, e.name masterName
+        from
+            clazz c left join emp e
+        on
+            c.master_id = e.id
+        <where>
+            <if test="name!=null and name!=''">
+                c.name like concat('%',#{name},'%')
+            </if>
+            <if test="begin!=null and end!=null">
+                and c.end_date between #{begin} and #{end}
+            </if>
+        </where>
+        order by
+            c.update_time desc limit #{start}, #{pageSize}
+    </select>
+</mapper>
